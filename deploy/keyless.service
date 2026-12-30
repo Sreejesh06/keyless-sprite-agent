@@ -1,0 +1,16 @@
+[Unit]
+Description=Keyless Zero-Secret Personal Chief of Staff
+After=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/keyless
+Environment=PORT=8080
+Environment=KEYLESS_DATA_DIR=/var/lib/keyless
+Environment=SPRITE_GATEWAY_URL=http://sprite.internal/v1/gateway
+ExecStart=/usr/bin/env node /opt/keyless/src/server.mjs
+Restart=always
+RestartSec=2
+
+[Install]
+WantedBy=multi-user.target
