@@ -1147,6 +1147,8 @@ select {
 }
 .vault-key-label { color: #71717A; font-weight: 600; letter-spacing: 0.05em; }
 .vault-key-mask { color: #0B0B0B; font-weight: 600; }
+.badge, .vault-vm-zero { white-space: nowrap; flex-shrink: 0; }
+.vault-key-mask { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .vault-vm-zero {
   color: #059669;
   background: #ECFDF5;
@@ -1169,7 +1171,7 @@ select {
 }
 .saas-log-row {
   display: grid;
-  grid-template-columns: 148px 54px 28px 190px minmax(0, 1fr) 62px;
+  grid-template-columns: 68px 44px 18px 146px minmax(0, 1fr) 52px;
   align-items: center;
   gap: 10px;
   padding: 9px 12px;

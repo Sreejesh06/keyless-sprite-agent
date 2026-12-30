@@ -221,9 +221,9 @@ function renderOverview(data) {
           <span class="badge ${isLive ? 'badge-ok' : 'badge-warn'}">${isLive ? 'ACTIVE' : 'NOT ATTACHED'}</span>
         </div>
         <div class="vault-key-row mono">
-          <span class="vault-key-label">CREDENTIAL</span>
+          <span class="vault-key-label">VAULT</span>
           <span class="vault-key-mask">${isLive ? 'host_vault_••••••••' : 'unconfigured'}</span>
-          <span class="vault-vm-zero">VM: 0 keys</span>
+          <span class="vault-vm-zero">0 keys in VM</span>
         </div>
         <p class="muted" style="margin:0;font-size:13px">${escapeHtml(p.description)}</p>
         <button type="button" class="${isLive ? 'pill-btn pill-black' : 'pill-btn pill-outline'} btn-compact" data-call-provider="${escapeHtml(p.id)}" data-call-path="${escapeHtml(p.default_probe_path)}">
@@ -299,7 +299,7 @@ function renderOverview(data) {
     .map((a) => {
       const code = Number(a.status_code || 0);
       const cls = code >= 400 ? 'log-4xx' : code >= 200 && code < 300 ? 'log-2xx' : 'log-info';
-      const ts = String(a.created_at || '').replace('T', ' ').slice(0, 19);
+      const ts = String(a.created_at || '').replace('T', ' ').slice(11, 19) || String(a.created_at || '').slice(0, 8);
       return `
     <li class="saas-log-row mono">
       <span class="log-ts">${escapeHtml(ts)}</span>
