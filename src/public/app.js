@@ -1,3 +1,24 @@
+
+function providerIconSvg(id) {
+  const key = String(id || '').toLowerCase();
+  if (key.includes('github')) {
+    return '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2.02c-3.2.7-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>';
+  }
+  if (key.includes('box')) {
+    return '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>';
+  }
+  if (key.includes('pinecone')) {
+    return '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>';
+  }
+  if (key.includes('workos')) {
+    return '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>';
+  }
+  if (key.includes('deepgram')) {
+    return '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="4" y1="10" x2="4" y2="14"/><line x1="8" y1="7" x2="8" y2="17"/><line x1="12" y1="4" x2="12" y2="20"/><line x1="16" y1="7" x2="16" y2="17"/><line x1="20" y1="10" x2="20" y2="14"/></svg>';
+  }
+  return '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3a15 15 0 0 1 0 18M3 12h18"/></svg>';
+}
+
 const state = {
   overview: null,
   auth: { setup_required: true, user: null },
@@ -188,15 +209,25 @@ function renderOverview(data) {
     .map((p) => {
       const isLive = connectedSet.has(p.id);
       return `
-      <div class="partner-card">
-        <div class="panel-head" style="margin-bottom:0">
-          <strong>${escapeHtml(p.name)}</strong>
-          <span class="badge ${isLive ? 'badge-ok' : 'badge-warn'}">${isLive ? 'CONNECTED' : 'AVAILABLE'}</span>
+      <div class="partner-card saas-key-card">
+        <div class="panel-head" style="margin-bottom:6px">
+          <div class="provider-brand-row">
+            <span class="provider-ic ${isLive ? 'is-live' : ''}">${providerIconSvg(p.id)}</span>
+            <div>
+              <strong style="display:block;font-size:15px">${escapeHtml(p.name)}</strong>
+              <span class="mono-meta">${escapeHtml(p.category)}</span>
+            </div>
+          </div>
+          <span class="badge ${isLive ? 'badge-ok' : 'badge-warn'}">${isLive ? 'ACTIVE' : 'NOT ATTACHED'}</span>
         </div>
-        <span class="mono-meta">${escapeHtml(p.category)}${p.prize_partner ? ' · Hack-mas Partner' : ''}</span>
-        <p class="muted" style="margin:0">${escapeHtml(p.description)}</p>
-        <button type="button" class="${isLive ? 'btn-primary' : 'btn-secondary'} btn-compact" data-call-provider="${escapeHtml(p.id)}" data-call-path="${escapeHtml(p.default_probe_path)}">
-          ${isLive ? 'Call Live Now' : 'Probe Gateway'}
+        <div class="vault-key-row mono">
+          <span class="vault-key-label">CREDENTIAL</span>
+          <span class="vault-key-mask">${isLive ? 'host_vault_••••••••' : 'unconfigured'}</span>
+          <span class="vault-vm-zero">VM: 0 keys</span>
+        </div>
+        <p class="muted" style="margin:0;font-size:13px">${escapeHtml(p.description)}</p>
+        <button type="button" class="${isLive ? 'pill-btn pill-black' : 'pill-btn pill-outline'} btn-compact" data-call-provider="${escapeHtml(p.id)}" data-call-path="${escapeHtml(p.default_probe_path)}">
+          ${isLive ? 'Test Live Gateway →' : 'Probe Connector'}
         </button>
       </div>`;
     })
@@ -264,17 +295,21 @@ function renderOverview(data) {
     : '<li class="muted">Click any attack card to execute a live red-team verification.</li>';
 
   $('audit-count-label').textContent = `${data.audit.length} events`;
-  $('audit-list').innerHTML = data.audit
-    .map(
-      (a) => `
-    <li class="list-card">
-      <div>
-        <span class="mono-meta">${escapeHtml(a.created_at)}</span>
-        <div class="list-card-title">${escapeHtml(a.action)} <span class="mono-meta">(${escapeHtml(a.provider)})</span></div>
-        <div class="mono-meta">${escapeHtml(a.target_path)} · HTTP ${a.status_code} · ${a.latency_ms}ms · ${escapeHtml(a.detail)}</div>
-      </div>
-    </li>`
-    )
+  if ($('audit-list')) $('audit-list').innerHTML = data.audit
+    .map((a) => {
+      const code = Number(a.status_code || 0);
+      const cls = code >= 400 ? 'log-4xx' : code >= 200 && code < 300 ? 'log-2xx' : 'log-info';
+      const ts = String(a.created_at || '').replace('T', ' ').slice(0, 19);
+      return `
+    <li class="saas-log-row mono">
+      <span class="log-ts">${escapeHtml(ts)}</span>
+      <span class="log-code ${cls}">${code || 'SYS'}</span>
+      <span class="log-provider" title="${escapeHtml(a.provider)}">${providerIconSvg(a.provider)}</span>
+      <span class="log-event">${escapeHtml(a.action)}</span>
+      <span class="log-path">${escapeHtml(a.target_path || a.detail || '')}</span>
+      <span class="log-lat">${escapeHtml(String(a.latency_ms ?? 0))}ms</span>
+    </li>`;
+    })
     .join('');
 }
 
