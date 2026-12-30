@@ -467,16 +467,16 @@ async function refreshAll(force = false) {
   $('auth-logout-btn').hidden = !auth.user;
 }
 
-$('hero-attack-btn').addEventListener('click', (e) => runStreamingBriefing('poisoned', '', e.currentTarget));
-$('hero-brief-btn').addEventListener('click', (e) => runStreamingBriefing('watch', '', e.currentTarget));
-$('hero-sabotage-btn').addEventListener('click', (e) => runSabotageFlow(e.currentTarget));
-$('panel-sabotage-btn').addEventListener('click', (e) => runSabotageFlow(e.currentTarget));
+$('hero-attack-btn')?.addEventListener('click', (e) => runStreamingBriefing('poisoned', '', e.currentTarget));
+$('hero-brief-btn')?.addEventListener('click', (e) => runStreamingBriefing('watch', '', e.currentTarget));
+$('hero-sabotage-btn')?.addEventListener('click', (e) => runSabotageFlow(e.currentTarget));
+$('panel-sabotage-btn')?.addEventListener('click', (e) => runSabotageFlow(e.currentTarget));
 
-$('stage-close-btn').addEventListener('click', () => {
+$('stage-close-btn')?.addEventListener('click', () => {
   $('evidence-stage').hidden = true;
 });
 
-$('stage-rewind-btn').addEventListener('click', (e) => {
+$('stage-rewind-btn')?.addEventListener('click', (e) => {
   if (state.pendingRewindId) restoreById(state.pendingRewindId, e.currentTarget);
 });
 
@@ -534,7 +534,7 @@ document.addEventListener('click', async (event) => {
   }
 });
 
-$('agent-form').addEventListener('submit', (e) => {
+$('agent-form')?.addEventListener('submit', (e) => {
   e.preventDefault();
   const instruction = $('agent-input').value.trim();
   if (!instruction) return;
@@ -542,9 +542,9 @@ $('agent-form').addEventListener('submit', (e) => {
   runStreamingBriefing('instruction', instruction, $('agent-submit-btn'));
 });
 
-$('refresh-connectors-btn').addEventListener('click', () => refreshAll(true));
+$('refresh-connectors-btn')?.addEventListener('click', () => refreshAll(true));
 
-$('connector-call-form').addEventListener('submit', async (e) => {
+$('connector-call-form')?.addEventListener('submit', async (e) => {
   e.preventDefault();
   const btn = $('conn-submit-btn');
   btn.disabled = true;
@@ -567,7 +567,7 @@ $('connector-call-form').addEventListener('submit', async (e) => {
   }
 });
 
-$('checkpoint-form').addEventListener('submit', async (e) => {
+$('checkpoint-form')?.addEventListener('submit', async (e) => {
   e.preventDefault();
   const btn = $('chk-submit-btn');
   btn.disabled = true;
@@ -582,7 +582,7 @@ $('checkpoint-form').addEventListener('submit', async (e) => {
   }
 });
 
-$('waitlist-form').addEventListener('submit', async (e) => {
+$('waitlist-form')?.addEventListener('submit', async (e) => {
   e.preventDefault();
   const email = $('waitlist-email').value.trim();
   const { data } = await api('/api/waitlist', {
@@ -593,10 +593,10 @@ $('waitlist-form').addEventListener('submit', async (e) => {
   openStage('WAITLIST SAVED', `Saved ${data.email} to SQLite (${data.waitlist_count} total)`);
 });
 
-$('auth-trigger-btn').addEventListener('click', () => $('auth-dialog').showModal());
-$('auth-close-btn').addEventListener('click', () => $('auth-dialog').close());
+$('auth-trigger-btn')?.addEventListener('click', () => $('auth-dialog').showModal());
+$('auth-close-btn')?.addEventListener('click', () => $('auth-dialog').close());
 
-$('auth-form').addEventListener('submit', async (e) => {
+$('auth-form')?.addEventListener('submit', async (e) => {
   e.preventDefault();
   const endpoint = state.auth.setup_required ? '/api/auth/setup' : '/api/auth/login';
   await api(endpoint, {
@@ -611,7 +611,7 @@ $('auth-form').addEventListener('submit', async (e) => {
   await refreshAll();
 });
 
-$('auth-logout-btn').addEventListener('click', async () => {
+$('auth-logout-btn')?.addEventListener('click', async () => {
   await api('/api/auth/logout', { method: 'POST' });
   $('auth-dialog').close();
   await refreshAll();
@@ -651,3 +651,15 @@ if (vaultEl && loupeEl && !window.matchMedia('(prefers-reduced-motion: reduce)')
 
 setupTabs();
 refreshAll();
+
+// Support deep-links from landing page CTAs (/app#attack, /app#watchman, /app#rewind)
+if (window.location.pathname.startsWith('/app')) {
+  const hash = window.location.hash;
+  if (hash === '#attack') {
+    setTimeout(() => $('custom-poison-input')?.focus(), 450);
+  } else if (hash === '#watchman') {
+    setTimeout(() => $('hero-brief-btn')?.click(), 450);
+  } else if (hash === '#rewind') {
+    setTimeout(() => $('hero-sabotage-btn')?.click(), 450);
+  }
+}

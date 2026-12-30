@@ -70,7 +70,7 @@ async function readJsonBody(req) {
 }
 
 function serveStatic(res, reqPath) {
-  const clean = reqPath === '/' ? '/index.html' : reqPath;
+  const clean = reqPath === '/' ? '/index.html' : (reqPath === '/app' || reqPath === '/app/') ? '/app.html' : reqPath;
   const resolved = path.resolve(PUBLIC_DIR, `.${clean}`);
   if (!resolved.startsWith(PUBLIC_DIR) || !fs.existsSync(resolved) || fs.statSync(resolved).isDirectory()) {
     res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
