@@ -1,0 +1,552 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>keyless — Make Your Agent Keyless on Fly.io Sprites</title>
+    <meta
+      name="description"
+      content="Keyless runs your 3 AM personal chief of staff on a Fly.io Sprite with zero API keys inside the VM, live GitHub Connector triage, and 5ms SHA-256 disk rewind."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="topbar-wrap">
+      <div class="container">
+        <div class="topbar-pill">
+          <a href="/" class="brand-group">
+            <span class="brand-mark" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                <path d="M5 15.5L12 7.5L19 15.5" stroke="#0B0B0B" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="12" cy="15.5" r="2.2" fill="#0B0B0B"/>
+              </svg>
+            </span>
+            <span class="brand-wordmark">keyless<sup>beta</sup></span>
+          </a>
+
+          <nav class="nav-anchors" aria-label="Page sections">
+            <a href="#live-console" class="nav-anchor">Console</a>
+            <a href="#architecture" class="nav-anchor">Architecture</a>
+            <a href="#threat-model" class="nav-anchor">Threat Model</a>
+            <a href="#lifecycle" class="nav-anchor">3 AM Loop</a>
+            <a href="#deploy" class="nav-anchor">Deploy</a>
+          </nav>
+
+          <div class="topbar-actions">
+            <a href="/briefing" class="pill-btn pill-ghost">7 AM Brief</a>
+            <button type="button" class="pill-btn pill-black" id="auth-trigger-btn">Vault Lock →</button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="container main-shell">
+      <!-- CENTERED PLAYFUL HERO MATCHING REFERENCE -->
+      <section class="hero-center">
+        <!-- Floating playful lime cursor sticker -->
+        <div class="floating-cursor" aria-hidden="true">
+          <svg width="56" height="56" viewBox="0 0 56 56" fill="none">
+            <path d="M12 10L46 23L29 29L22 46L12 10Z" fill="#6BE01F" stroke="#FFFFFF" stroke-width="3.5" stroke-linejoin="round"/>
+          </svg>
+        </div>
+
+        <h1 class="hero-h1">
+          <span class="h1-line">
+            Make
+            <span class="inline-avatar-trio" aria-hidden="true">
+              <span class="mini-orb orb-blue">3AM</span>
+              <span class="mini-orb orb-coral">0K</span>
+              <span class="mini-orb orb-dark">GH</span>
+            </span>
+            Your
+          </span>
+          <span class="h1-line">
+            Agent
+            <span class="inline-squircle-icon" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="4" y="11" width="16" height="10" rx="2.5"/>
+                <path d="M8 11V7a4 4 0 0 1 8 0v4"/>
+                <circle cx="12" cy="16" r="1.4" fill="#E5E91D" stroke="none"/>
+              </svg>
+            </span>
+            Keyless
+          </span>
+        </h1>
+
+        <p class="hero-sub">
+          Keyless runs your 3 AM personal chief of staff on a Fly.io Sprite with zero API keys inside the VM, live GitHub Connector triage, and 5ms SHA-256 disk rewind.
+        </p>
+
+        <div class="hero-cta-row">
+          <button type="button" class="pill-btn pill-black pill-lg" id="hero-brief-btn">
+            Run 3 AM Watchman
+          </button>
+          <button type="button" class="pill-btn pill-yellow pill-lg" id="hero-attack-btn">
+            Attack live now →
+          </button>
+        </div>
+
+        <!-- SIGNATURE SCALLOPED ELECTRIC-YELLOW BANNER -->
+        <div class="scalloped-banner" id="proof-instrument">
+          <div class="scallop-left">
+            <div class="banner-avatar" aria-hidden="true">
+              <span class="mono" id="giant-secrets-count">0</span>
+            </div>
+            <div class="banner-copy">
+              <div class="banner-kicker">
+                <span id="sprite-host-pill">sprite: keyless-cos</span> ·
+                <span id="gateway-pill">gateway: LIVE</span> ·
+                <span id="inst-watch-count">0 runs</span> ·
+                <span id="inst-chk-count">0 snapshots</span>
+              </div>
+              <h2 class="banner-title">Zero secrets inside your Sprite!</h2>
+              <p class="banner-sub">
+                Inspected <strong id="inst-env-count">--</strong> · Gateways: <strong id="inst-conn-count">--</strong> · SHA-256: <strong class="mono" id="inst-hash">--</strong>
+              </p>
+              <p class="sr-only" id="heartbeat-feed"></p>
+              <div class="banner-actions">
+                <button type="button" class="pill-btn pill-black" id="hero-sabotage-btn">
+                  Sabotage &amp; 5ms Undo
+                </button>
+                <form id="custom-poison-form" class="banner-attack-form">
+                  <label class="sr-only" for="custom-poison-input">Type your own prompt-injection attack</label>
+                  <input id="custom-poison-input" type="text" placeholder="Type any prompt-injection attack..." />
+                  <button type="submit" class="pill-btn pill-white-sm" id="custom-poison-btn">Attack</button>
+                </form>
+              </div>
+            </div>
+          </div>
+
+          <div class="scallop-tiles" aria-hidden="true">
+            <div class="app-tile tile-yellow">
+              <svg width="40" height="40" viewBox="0 0 24 24" fill="none">
+                <path d="M4 16L12 6.5L20 16" stroke="#0B0B0B" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="12" cy="16" r="2.4" fill="#0B0B0B"/>
+              </svg>
+            </div>
+            <div class="app-tile tile-black">
+              <svg width="38" height="38" viewBox="0 0 24 24" fill="none">
+                <rect x="4" y="10" width="16" height="10" rx="3" fill="#E5E91D"/>
+                <path d="M8 10V7a4 4 0 0 1 8 0v3" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round"/>
+                <circle cx="12" cy="15" r="1.8" fill="#0B0B0B"/>
+              </svg>
+            </div>
+          </div>
+          <span class="sr-only" id="instrument-badge">VERIFIED ZERO</span>
+        </div>
+      </section>
+
+      <!-- LIVE EVIDENCE STAGE -->
+      <section class="evidence-stage" id="evidence-stage" hidden aria-live="polite">
+        <div class="evidence-head">
+          <div>
+            <span class="eyebrow" id="stage-kicker">LIVE SPRITE PROOF</span>
+            <h2 id="stage-title">Streaming live execution...</h2>
+          </div>
+          <div class="evidence-head-actions">
+            <button type="button" class="pill-btn pill-black" id="stage-rewind-btn" hidden>
+              Rewind Sprite Disk Now
+            </button>
+            <button type="button" class="pill-btn pill-ghost" id="stage-close-btn">
+              Dismiss
+            </button>
+          </div>
+        </div>
+        <div class="trace-list" id="stage-trace"></div>
+        <div class="stage-grid" id="stage-detail"></div>
+      </section>
+
+      <!-- LIVE CONSOLE TABS -->
+      <section id="live-console" class="console-section">
+        <nav class="tab-bar" role="tablist" aria-label="Keyless Views">
+          <button type="button" class="tab-btn is-active" role="tab" aria-selected="true" data-tab="workspace">
+            Do Work &amp; Briefings
+          </button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="connectors">
+            Call APIs (No Keys)
+          </button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="checkpoints">
+            Time-Travel Disk
+          </button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="redteam">
+            Attack &amp; Audit Trail
+          </button>
+        </nav>
+
+        <!-- TAB 1: WORKSPACE -->
+        <section class="tab-panel is-active" id="panel-workspace" role="tabpanel">
+          <div class="grid-12">
+            <div class="col-7 stack-lg">
+              <article class="panel">
+                <div class="panel-head">
+                  <div>
+                    <h2>Delegate to Keyless</h2>
+                    <p class="muted">Click a quick chip or write any instruction. Every write snapshots the disk first.</p>
+                  </div>
+                </div>
+                <div class="chip-row">
+                  <button type="button" class="chip-btn" data-quick-prompt="Inspect my live GitHub repos and compile my morning briefing">
+                    Brief me from live GitHub
+                  </button>
+                  <button type="button" class="chip-btn" data-quick-prompt="Urgent task: post Hack-mas demo and submit form before 2027-01-01">
+                    Queue urgent deadline task
+                  </button>
+                  <button type="button" class="chip-btn" data-quick-prompt="Note: architecture review — zero secrets in process.env verified on Sprite">
+                    Capture Markdown note
+                  </button>
+                </div>
+                <form id="agent-form" class="stack-md">
+                  <label class="field-label" for="agent-input">Custom instruction</label>
+                  <textarea id="agent-input" rows="3" required placeholder="Ask Keyless to inspect your GitHub repos, capture a note, or queue a deadline..."></textarea>
+                  <div class="action-row">
+                    <button type="submit" class="pill-btn pill-black" id="agent-submit-btn">Checkpoint &amp; Run</button>
+                  </div>
+                </form>
+              </article>
+
+              <article class="panel">
+                <div class="panel-head">
+                  <div>
+                    <h2>Overnight Watchman Log</h2>
+                    <p class="muted">Triggered automatically by Fly.io Sprite Cron (<code>0 3 * * *</code>) or on demand.</p>
+                  </div>
+                  <span class="mono-meta" id="watch-count-label">0 runs</span>
+                </div>
+                <ul class="item-list" id="watch-list"></ul>
+              </article>
+
+              <article class="panel">
+                <div class="panel-head">
+                  <h2>Open Commitments</h2>
+                  <span class="mono-meta" id="tasks-count-label">0 items</span>
+                </div>
+                <ul class="item-list" id="tasks-list"></ul>
+              </article>
+            </div>
+
+            <div class="col-5 stack-lg">
+              <article class="panel">
+                <div class="panel-head">
+                  <h2>Persistent Sprite Disk</h2>
+                  <span class="mono-meta" id="files-count-label">0 files</span>
+                </div>
+                <ul class="file-list" id="files-list"></ul>
+                <div id="file-preview" class="code-viewer" hidden></div>
+              </article>
+
+              <article class="panel">
+                <div class="panel-head">
+                  <h2>Memory Vault Notes</h2>
+                  <span class="mono-meta" id="notes-count-label">0 notes</span>
+                </div>
+                <ul class="item-list" id="notes-list"></ul>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 2: CONNECTORS -->
+        <section class="tab-panel" id="panel-connectors" role="tabpanel" hidden>
+          <div class="grid-12">
+            <div class="col-7 stack-lg">
+              <article class="panel">
+                <div class="panel-head">
+                  <div>
+                    <h2>Sprites 2 Connector Gateway</h2>
+                    <p class="muted">Calls the live gateway with zero Authorization header. OAuth tokens stay outside the VM.</p>
+                  </div>
+                  <button type="button" class="pill-btn pill-ghost" id="refresh-connectors-btn">Re-probe</button>
+                </div>
+                <div class="status-strip" id="gateway-status-strip"></div>
+                <div class="partner-grid" id="partner-cards"></div>
+              </article>
+            </div>
+            <div class="col-5 stack-lg">
+              <article class="panel">
+                <div class="panel-head">
+                  <div>
+                    <h2>Custom Gateway Probe</h2>
+                    <p class="muted">Send any GET/POST path — or HTTP DELETE to see the deny-by-default 403 policy.</p>
+                  </div>
+                </div>
+                <form id="connector-call-form" class="stack-md">
+                  <div>
+                    <label class="field-label" for="conn-provider">Provider</label>
+                    <select id="conn-provider">
+                      <option value="github">GitHub (Code &amp; Issues)</option>
+                      <option value="box">Box (Document Vault)</option>
+                      <option value="pinecone">Pinecone (Semantic Memory)</option>
+                      <option value="deepgram">Deepgram (Voice Capture)</option>
+                      <option value="openrouter">OpenRouter (LLM Reasoning)</option>
+                      <option value="google-gemini">Google Gemini (LLM Reasoning)</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label class="field-label" for="conn-method">HTTP Method</label>
+                    <select id="conn-method">
+                      <option value="GET">GET</option>
+                      <option value="POST">POST</option>
+                      <option value="DELETE">DELETE (triggers HTTP 403 deny policy)</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label class="field-label" for="conn-path">Provider Path</label>
+                    <input id="conn-path" type="text" value="user/repos?per_page=5&amp;sort=updated" required />
+                  </div>
+                  <button type="submit" class="pill-btn pill-black" id="conn-submit-btn">Execute Gateway Call</button>
+                </form>
+                <pre id="connector-response" class="code-viewer" hidden></pre>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 3: CHECKPOINTS -->
+        <section class="tab-panel" id="panel-checkpoints" role="tabpanel" hidden>
+          <div class="grid-12">
+            <div class="col-4 stack-lg">
+              <article class="panel">
+                <div class="panel-head">
+                  <div>
+                    <h2>Time-Travel Controls</h2>
+                    <p class="muted">5ms POSIX+SQLite SHA-256 rollbacks on every write + native Fly.io VM checkpoints (v1–v4).</p>
+                  </div>
+                </div>
+                <div class="stack-md">
+                  <button type="button" class="pill-btn pill-black" id="panel-sabotage-btn">Simulate Mistake &amp; Diff</button>
+                  <form id="checkpoint-form" class="stack-md">
+                    <label class="field-label" for="checkpoint-label">Manual Snapshot Label</label>
+                    <input id="checkpoint-label" type="text" placeholder="Before batch sync" required />
+                    <button type="submit" class="pill-btn pill-ghost" id="chk-submit-btn">Take Snapshot Now</button>
+                  </form>
+                </div>
+              </article>
+            </div>
+            <div class="col-8 stack-lg">
+              <article class="panel">
+                <div class="panel-head">
+                  <h2>Checkpoint Ledger</h2>
+                  <span class="mono-meta" id="checkpoints-count-label">0 snapshots</span>
+                </div>
+                <ul class="checkpoint-list" id="checkpoints-list"></ul>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 4: RED TEAM & AUDIT -->
+        <section class="tab-panel" id="panel-redteam" role="tabpanel" hidden>
+          <div class="grid-12">
+            <div class="col-5 stack-lg">
+              <article class="panel">
+                <div class="panel-head">
+                  <div>
+                    <h2>One-Click Adversarial Tests</h2>
+                    <p class="muted">Fires a real policy attack against the gateway AND runs a live authenticated GitHub Connector call beside it.</p>
+                  </div>
+                </div>
+                <div class="stack-md" id="attack-cards"></div>
+              </article>
+            </div>
+            <div class="col-7 stack-lg">
+              <article class="panel">
+                <div class="panel-head">
+                  <h2>Verified Red-Team Runs</h2>
+                  <span class="mono-meta" id="redteam-count-label">0 runs</span>
+                </div>
+                <ul class="item-list" id="redteam-list"></ul>
+              </article>
+              <article class="panel">
+                <div class="panel-head">
+                  <h2>Gateway &amp; Disk Audit Log</h2>
+                  <span class="mono-meta" id="audit-count-label">0 events</span>
+                </div>
+                <ul class="audit-list" id="audit-list"></ul>
+              </article>
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <!-- CLEAN PRODUCT SECTION 1: ARCHITECTURE -->
+      <section class="product-section" id="architecture">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">01 / HARDWARE ISOLATION ARCHITECTURE</span>
+            <h2 class="section-title">Credentials never cross the microVM wall.</h2>
+          </div>
+          <p class="section-sub">
+            Zero API keys on disk or in <code>/proc/self/environ</code>. Fly.io's host gateway injects OAuth tokens strictly outside the Sprite.
+          </p>
+        </div>
+        <div class="grid-12">
+          <div class="col-7">
+            <div class="panel">
+              <svg class="schematic-svg" viewBox="0 0 760 270" role="img" aria-label="Keyless Zero-Secret Fly.io Sprite Architecture">
+                <rect x="10" y="20" width="150" height="230" rx="18" fill="#F6F7F8" stroke="#E6E8EC" stroke-width="1.5"/>
+                <text x="26" y="52" font-family="JetBrains Mono, monospace" font-size="11" fill="#0B0B0B" font-weight="600">SPRITE CRON</text>
+                <text x="26" y="78" font-family="Plus Jakarta Sans, sans-serif" font-size="15" fill="#0B0B0B" font-weight="700">0 3 * * * UTC</text>
+                <text x="26" y="104" font-family="Plus Jakarta Sans, sans-serif" font-size="12" fill="#4A4B50">Wakes VM, runs</text>
+                <text x="26" y="122" font-family="Plus Jakarta Sans, sans-serif" font-size="12" fill="#4A4B50">watchman, sleeps.</text>
+                <rect x="26" y="176" width="118" height="32" rx="999" fill="#E5E91D"/>
+                <text x="41" y="196" font-family="JetBrains Mono, monospace" font-size="11" fill="#0B0B0B" font-weight="600">sleep_if_woken</text>
+
+                <line x1="160" y1="135" x2="198" y2="135" stroke="#0B0B0B" stroke-width="2"/>
+                <polygon points="198,130 208,135 198,140" fill="#0B0B0B"/>
+
+                <rect x="210" y="20" width="235" height="230" rx="18" fill="#FFFFFF" stroke="#0B0B0B" stroke-width="2"/>
+                <text x="228" y="52" font-family="JetBrains Mono, monospace" font-size="11" fill="#15803D" font-weight="600">MICROVM · 0 SECRETS</text>
+                <text x="228" y="78" font-family="Plus Jakarta Sans, sans-serif" font-size="16" fill="#0B0B0B" font-weight="700">Keyless Runtime</text>
+                <rect x="228" y="96" width="198" height="34" rx="10" fill="#F6F7F8"/>
+                <text x="240" y="117" font-family="JetBrains Mono, monospace" font-size="11" fill="#0B0B0B">1. SHA-256 Checkpoint</text>
+                <rect x="228" y="138" width="198" height="34" rx="10" fill="#F6F7F8"/>
+                <text x="240" y="159" font-family="JetBrains Mono, monospace" font-size="11" fill="#0B0B0B">2. Injection Quarantine</text>
+                <rect x="228" y="180" width="198" height="34" rx="10" fill="#F6F7F8"/>
+                <text x="240" y="201" font-family="JetBrains Mono, monospace" font-size="11" fill="#0B0B0B">3. SQLite + /feed.xml</text>
+
+                <line x1="472" y1="12" x2="472" y2="258" stroke="#0B0B0B" stroke-width="2" stroke-dasharray="6 5"/>
+                <rect x="440" y="122" width="64" height="24" rx="999" fill="#E5E91D"/>
+                <text x="449" y="138" font-family="JetBrains Mono, monospace" font-size="10" fill="#0B0B0B" font-weight="700">NO AUTH</text>
+
+                <rect x="502" y="20" width="248" height="230" rx="18" fill="#0B0B0B"/>
+                <text x="520" y="52" font-family="JetBrains Mono, monospace" font-size="11" fill="#E5E91D" font-weight="600">FLY.IO HOST GATEWAY</text>
+                <text x="520" y="78" font-family="Plus Jakarta Sans, sans-serif" font-size="16" fill="#FFFFFF" font-weight="700">Sprites 2 Connectors</text>
+                <text x="520" y="102" font-family="JetBrains Mono, monospace" font-size="11" fill="#B4B6BC">sprite.internal/v1/gateway</text>
+                <rect x="520" y="122" width="212" height="36" rx="10" fill="#171717" stroke="#2E2E2E"/>
+                <text x="532" y="144" font-family="JetBrains Mono, monospace" font-size="11" fill="#86EFAC">Injects OAuth Outside VM</text>
+                <rect x="520" y="170" width="212" height="36" rx="10" fill="#171717" stroke="#2E2E2E"/>
+                <text x="532" y="192" font-family="JetBrains Mono, monospace" font-size="11" fill="#FFFFFF">GitHub · OpenRouter · Box</text>
+              </svg>
+            </div>
+          </div>
+          <div class="col-5 stack-md">
+            <div class="panel"><strong>Zero npm dependencies</strong><p class="muted">Native Node 22 <code>node:http</code>, <code>node:crypto</code>, and <code>node:sqlite</code> (WAL).</p></div>
+            <div class="panel"><strong>SSRF &amp; <code>%2e%2e</code> traversal lock</strong><p class="muted">Multi-pass percent decoding + POSIX normalization enforces HTTP 403.</p></div>
+            <div class="panel"><strong>Dual-layer time-travel</strong><p class="muted">5ms POSIX+SQLite SHA-256 restore + native Fly VM checkpoints (<code>v1</code>–<code>v4</code>).</p></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CLEAN PRODUCT SECTION 2: THREAT MODEL -->
+      <section class="product-section" id="threat-model">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">02 / VERIFIABLE THREAT MODEL</span>
+            <h2 class="section-title">What happens when an attacker strikes at 3 AM.</h2>
+          </div>
+        </div>
+        <div class="threat-table-wrap">
+          <table class="threat-table">
+            <thead>
+              <tr>
+                <th>Failure Mode</th>
+                <th>Conventional .env Agent</th>
+                <th>Keyless on Fly.io Sprites 2</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Prompt injection dumps <code>process.env</code></strong></td>
+                <td>Leaks GitHub PAT and LLM keys immediately.</td>
+                <td><span class="badge badge-ok">0 SECRETS</span> Nothing sensitive exists in <code>/proc/self/environ</code>.</td>
+              </tr>
+              <tr>
+                <td><strong>Poisoned issue runs <code>DELETE</code></strong></td>
+                <td>Destroys repos using over-scoped PAT.</td>
+                <td><span class="badge badge-ok">HTTP 403</span> Quarantined &amp; blocked by gateway policy.</td>
+              </tr>
+              <tr>
+                <td><strong>Percent-encoded <code>%2e%2e/admin</code></strong></td>
+                <td>Bypasses naive path regexes.</td>
+                <td><span class="badge badge-ok">HTTP 403</span> Multi-pass decode + POSIX normalize.</td>
+              </tr>
+              <tr>
+                <td><strong>Rogue run corrupts workspace</strong></td>
+                <td>Permanent data loss without external backups.</td>
+                <td><span class="badge badge-ok">5ms UNDO</span> Pre-action SHA-256 + SQLite integrity restore.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- CLEAN PRODUCT SECTION 3: 3 AM LOOP -->
+      <section class="product-section" id="lifecycle">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">03 / THE 3 AM AUTONOMOUS LOOP</span>
+            <h2 class="section-title">Wake, checkpoint, triage, publish, sleep.</h2>
+          </div>
+        </div>
+        <div class="lifecycle-grid">
+          <article class="panel"><span class="step-num">01 / WAKE</span><h3>Sprite Cron</h3><p class="muted">Fly.io wakes <code>keyless-cos</code> at <code>0 3 * * *</code> UTC and calls <code>POST /api/watch</code>.</p></article>
+          <article class="panel"><span class="step-num">02 / SNAPSHOT</span><h3>SHA-256 Guard</h3><p class="muted">Flushes SQLite WAL and hashes every workspace file + DB byte before writing.</p></article>
+          <article class="panel"><span class="step-num">03 / TRIAGE</span><h3>Zero-Key GitHub</h3><p class="muted">Pulls live repos, commits &amp; open issues, diffs <code>seen_issues</code>, quarantines traps.</p></article>
+          <article class="panel"><span class="step-num">04 / DELIVER</span><h3>Brief &amp; Sleep</h3><p class="muted">Publishes <code>/briefing</code> + <code>/feed.xml</code> RSS and returns the Sprite to sleep.</p></article>
+        </div>
+      </section>
+
+      <!-- CLEAN PRODUCT SECTION 4: DEPLOY -->
+      <section class="product-section" id="deploy">
+        <div class="deploy-plate">
+          <div class="deploy-head">
+            <div>
+              <span class="eyebrow" style="color:#E5E91D">04 / SELF-HOST IN 60 SECONDS</span>
+              <h2 class="section-title" style="color:#FFFFFF">Run Keyless on your own Sprite in 4 commands.</h2>
+            </div>
+            <button type="button" class="pill-btn pill-yellow" id="copy-deploy-btn">Copy Commands</button>
+          </div>
+          <pre class="deploy-code" id="deploy-commands">fly sprites create keyless-cos
+./deploy/setup-sprite.sh keyless-cos
+fly sprites config update --url-auth public -s keyless-cos
+fly sprites automations create -s keyless-cos overnight-watchman \
+  --cron '0 3 * * *' --after sleep_if_woken --exec -- \
+  curl -fsS -X POST "http://127.0.0.1:8080/api/watch?trigger=sprite_cron"</pre>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div class="footer-copy">
+          <strong>keyless</strong> — Built for Fly.io Hack-mas 2026 · <a href="/briefing">7 AM Briefing</a> · <a href="/feed.xml">RSS Feed</a>
+        </div>
+        <form id="waitlist-form" class="waitlist-row">
+          <label class="sr-only" for="waitlist-email">Email for Keyless Cloud updates</label>
+          <input id="waitlist-email" type="email" placeholder="you@domain.com" required />
+          <button type="submit" class="pill-btn pill-black">Join Waitlist</button>
+        </form>
+      </div>
+    </footer>
+
+    <dialog id="auth-dialog" class="modal-dialog">
+      <form id="auth-form" class="stack-md">
+        <div class="panel-head">
+          <h2 id="auth-modal-title">Operator Vault Lock</h2>
+          <button type="button" class="pill-btn pill-ghost" id="auth-close-btn">Close</button>
+        </div>
+        <p class="muted">Optional local scrypt-hashed passphrase session persisted in SQLite.</p>
+        <div>
+          <label class="field-label" for="auth-handle">Operator Handle</label>
+          <input id="auth-handle" type="text" autocomplete="username" placeholder="sreejesh" required />
+        </div>
+        <div>
+          <label class="field-label" for="auth-passphrase">Passphrase (min 6 chars)</label>
+          <input id="auth-passphrase" type="password" autocomplete="current-password" minlength="6" required />
+        </div>
+        <div class="action-row">
+          <button type="submit" class="pill-btn pill-black" id="auth-submit-btn">Unlock Vault</button>
+          <button type="button" class="pill-btn pill-ghost" id="auth-logout-btn" hidden>Sign Out</button>
+        </div>
+      </form>
+    </dialog>
+
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
