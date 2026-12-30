@@ -1,0 +1,7 @@
+node_modules/
+data/
+.hackathon/
+.DS_Store
+*.log
+.env
+.env.*
