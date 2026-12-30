@@ -1202,3 +1202,46 @@ select {
   .saas-log-row { grid-template-columns: 54px 1fr 56px; }
   .log-ts, .log-provider, .log-path { display: none; }
 }
+
+
+/* === SAAS POLISH PASS === */
+.btn-compact, .btn-secondary, .btn-primary, .pill-btn {
+  white-space: nowrap;
+}
+#watch-list, #file-list, #checkpoint-list {
+  max-height: 460px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+#audit-list {
+  max-height: 440px;
+  overflow-y: auto;
+}
+.file-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.file-row > span:first-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+}
+.file-row > span:last-child {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.footer-bar {
+  margin-top: 56px;
+  border-top: 1px solid rgba(11, 11, 11, 0.08);
+  padding: 24px 0 40px;
+}
+.footer-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
